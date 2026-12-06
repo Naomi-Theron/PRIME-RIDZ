@@ -3,9 +3,6 @@ const FormData = require('form-data');
 const { cmd } = require('../command');
 const { anony } = require('../lib/ridzcoder');
 
-// ──────────────────────────────────────────────────────────────
-// UPLOADER CONFIGURATION (Fallback System)
-// ──────────────────────────────────────────────────────────────
 const CATBOX_USERHASH = 'c8f243c132e5d3e01b89bf27a';
 
 async function uploadToCatbox(buffer, filename) {
@@ -51,9 +48,6 @@ async function uploadImage(buffer, filename) {
     }
 }
 
-// ──────────────────────────────────────────────────────────────
-// 1. FACE SWAP COMMAND
-// ──────────────────────────────────────────────────────────────
 cmd({
     pattern: "faceswap",
     alias: ["swapface", "swap"],
@@ -79,11 +73,10 @@ cmd({
         await conn.sendMessage(from, { react: { text: '⏳', key: mek.key } });
         await reply("🔄 ᴜᴘʟᴏᴀᴅɪɴɢ ɪᴍᴀɢᴇꜱ ᴀɴᴅ ꜱᴡᴀᴘᴘɪɴɢ ꜰᴀᴄᴇ... ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ.");
 
-        // 1. Download Target Image
+
         const targetBuffer = await quotedTarget.download();
         const targetUrl = await uploadImage(targetBuffer, 'target.jpg');
 
-        // 2. Get Face Image (Profile picture of the mentioned user)
         let faceUrl;
         try {
             const ppUrl = await conn.profilePictureUrl(faceUser, 'image');
@@ -94,7 +87,6 @@ cmd({
             return reply("❌ ᴄᴏᴜʟᴅ ɴᴏᴛ ɢᴇᴛ ᴛʜᴇ ᴘʀᴏꜰɪʟᴇ ᴘɪᴄᴛᴜʀᴇ ᴏꜰ ᴛʜᴇ ᴛᴀɢɢᴇᴅ ᴜꜱᴇʀ.");
         }
 
-        // 3. Call API
         const apiUrl = `https://meta.davidxtech.de/api/pixnova/faceswap?target_image_url=${encodeURIComponent(targetUrl)}&face_image_url=${encodeURIComponent(faceUrl)}`;
         
         const res = await axios.get(apiUrl, { timeout: 60000, validateStatus: () => true });
@@ -106,10 +98,9 @@ cmd({
         const finalImage = res.data.result || res.data.image_url || res.data.url;
         if (!finalImage) throw new Error("API did not return an image link.");
 
-        // 4. Send Result
         await conn.sendMessage(from, {
             image: { url: finalImage },
-            caption: `✅ *ꜰᴀᴄᴇ ꜱᴡᴀᴘ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟ!*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴘʀɪᴍᴇ ʀɪᴅᴢ*`
+            caption: `✅ *ꜰᴀᴄᴇ ꜱᴡᴀᴘ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟ!*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴋᴀʏɪᴢᴀ ᴍᴅ*`
         }, { quoted: anony });
 
         await conn.sendMessage(from, { react: { text: '✅', key: mek.key } });
@@ -121,9 +112,6 @@ cmd({
     }
 });
 
-// ──────────────────────────────────────────────────────────────
-// 2. VIDEO FACE SWAP COMMAND
-// ──────────────────────────────────────────────────────────────
 cmd({
     pattern: "vfaceswap",
     alias: ["videofaceswap", "vswap"],
@@ -148,11 +136,9 @@ cmd({
         await conn.sendMessage(from, { react: { text: '⏳', key: mek.key } });
         await reply("🔄 ᴜᴘʟᴏᴀᴅɪɴɢ ᴠɪᴅᴇᴏ ᴀɴᴅ ꜰᴀᴄᴇ... ᴛʜɪꜱ ᴍᴀʏ ᴛᴀᴋᴇ ᴀ ᴡʜɪʟᴇ.");
 
-        // 1. Upload Video
         const videoBuffer = await quotedVideo.download();
         const videoUrl = await uploadImage(videoBuffer, 'video.mp4');
 
-        // 2. Get Face
         let faceUrl;
         try {
             const ppUrl = await conn.profilePictureUrl(faceUser, 'image');
@@ -162,7 +148,6 @@ cmd({
             return reply("❌ ᴄᴏᴜʟᴅ ɴᴏᴛ ɢᴇᴛ ᴛʜᴇ ᴛᴀɢɢᴇᴅ ᴜꜱᴇʀ'ꜱ ᴘʀᴏꜰɪʟᴇ ᴘɪᴄᴛᴜʀᴇ.");
         }
 
-        // 3. Call API
         const apiUrl = `https://meta.davidxtech.de/api/pixnova/video-faceswap?video_url=${encodeURIComponent(videoUrl)}&face_image_url=${encodeURIComponent(faceUrl)}`;
         
         const res = await axios.get(apiUrl, { timeout: 120000, validateStatus: () => true });
@@ -174,10 +159,9 @@ cmd({
         const finalVideo = res.data.result || res.data.video_url || res.data.url;
         if (!finalVideo) throw new Error("API did not return a video link.");
 
-        // 4. Send Result
         await conn.sendMessage(from, {
             video: { url: finalVideo },
-            caption: `✅ *ᴠɪᴅᴇᴏ ꜰᴀᴄᴇ ꜱᴡᴀᴘ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟ!*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴘʀɪᴍᴇ ʀɪᴅᴢ*`
+            caption: `✅ *ᴠɪᴅᴇᴏ ꜰᴀᴄᴇ ꜱᴡᴀᴘ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟ!*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴋᴀʏɪᴢᴀ ᴍᴅ*`
         }, { quoted: anony });
 
         await conn.sendMessage(from, { react: { text: '✅', key: mek.key } });
@@ -189,9 +173,6 @@ cmd({
     }
 });
 
-// ──────────────────────────────────────────────────────────────
-// 3. BABY GENERATOR COMMAND
-// ──────────────────────────────────────────────────────────────
 cmd({
     pattern: "baby",
     alias: ["babygen", "babygenerator"],
@@ -213,7 +194,6 @@ cmd({
         await conn.sendMessage(from, { react: { text: '⏳', key: mek.key } });
         await reply("🔄 ɢᴇɴᴇʀᴀᴛɪɴɢ ʙᴀʙʏ... ᴘʟᴇᴀꜱᴇ ᴡᴀɪᴛ.");
 
-        // 1. Get Face 1
         let face1Url, face2Url;
         try {
             const pp1 = await conn.profilePictureUrl(user1, 'image');
@@ -223,7 +203,6 @@ cmd({
             return reply("❌ ᴄᴏᴜʟᴅ ɴᴏᴛ ɢᴇᴛ ᴛʜᴇ ᴘʀᴏꜰɪʟᴇ ᴘɪᴄᴛᴜʀᴇ ᴏꜰ ᴛʜᴇ ꜰɪʀꜱᴛ ᴜꜱᴇʀ.");
         }
 
-        // 2. Get Face 2
         try {
             const pp2 = await conn.profilePictureUrl(user2, 'image');
             const pp2Res = await axios.get(pp2, { responseType: 'arraybuffer' });
@@ -232,7 +211,6 @@ cmd({
             return reply("❌ ᴄᴏᴜʟᴅ ɴᴏᴛ ɢᴇᴛ ᴛʜᴇ ᴘʀᴏꜰɪʟᴇ ᴘɪᴄᴛᴜʀᴇ ᴏꜰ ᴛʜᴇ ꜱᴇᴄᴏɴᴅ ᴜꜱᴇʀ.");
         }
 
-        // 3. Call API
         const apiUrl = `https://meta.davidxtech.de/api/pixnova/baby?father_image_url=${encodeURIComponent(face1Url)}&mother_image_url=${encodeURIComponent(face2Url)}`;
         
         const res = await axios.get(apiUrl, { timeout: 60000, validateStatus: () => true });
@@ -244,10 +222,9 @@ cmd({
         const finalImage = res.data.result || res.data.image_url || res.data.url;
         if (!finalImage) throw new Error("API did not return an image link.");
 
-        // 4. Send Result
         await conn.sendMessage(from, {
             image: { url: finalImage },
-            caption: `✅ *ʙᴀʙʏ ɢᴇɴᴇʀᴀᴛᴇᴅ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ!*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴘʀɪᴍᴇ ʀɪᴅᴢ*`
+            caption: `✅ *ʙᴀʙʏ ɢᴇɴᴇʀᴀᴛᴇᴅ ꜱᴜᴄᴄᴇꜱꜱꜰᴜʟʟʏ!*\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴋᴀʏɪᴢᴀ ᴍᴅ*`
         }, { quoted: anony });
 
         await conn.sendMessage(from, { react: { text: '✅', key: mek.key } });
@@ -259,9 +236,6 @@ cmd({
     }
 });
 
-// ──────────────────────────────────────────────────────────────
-// 4. FILTER MAPPING
-// ──────────────────────────────────────────────────────────────
 const AI_FILTERS = {
     'toanime': 'toanime', 'tobabi': 'tobabi', 'tobersama': 'tobersama',
     'tobotak': 'tobotak', 'tochibi': 'tochibi', 'todubai': 'todubai',
@@ -281,9 +255,6 @@ const AI_FILTERS = {
     'tovintage': 'tovintage', 'tozombie': 'tozombie'
 };
 
-// ──────────────────────────────────────────────────────────────
-// MASTER FILTER HANDLER
-// ──────────────────────────────────────────────────────────────
 async function handleFilter(conn, mek, m, { from, reply, command }) {
     try {
         const quoted = m.quoted ? m.quoted : m;
@@ -295,11 +266,9 @@ async function handleFilter(conn, mek, m, { from, reply, command }) {
 
         await conn.sendMessage(from, { react: { text: '⏳', key: mek.key } });
 
-        // 1. Download and upload image
         const buffer = await quoted.download();
         const uploadedUrl = await uploadImage(buffer, `img_${Date.now()}.jpg`);
 
-        // 2. Call the API
         const endpoint = AI_FILTERS[command];
         const apiUrl = `https://api-faa.my.id/faa/${endpoint}?url=${encodeURIComponent(uploadedUrl)}`;
 
@@ -319,10 +288,9 @@ async function handleFilter(conn, mek, m, { from, reply, command }) {
 
         const outBuffer = Buffer.from(res.data, 'binary');
 
-        // 3. Send Result
         await conn.sendMessage(from, {
             image: outBuffer,
-            caption: `✨ *ꜰɪʟᴛᴇʀ ᴀᴘᴘʟɪᴇᴅ:* ${command.toUpperCase()}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴘʀɪᴍᴇ ʀɪᴅᴢ*`
+            caption: `✨ *ꜰɪʟᴛᴇʀ ᴀᴘᴘʟɪᴇᴅ:* ${command.toUpperCase()}\n\n> *ᴘᴏᴡᴇʀᴇᴅ ʙʏ ᴋᴀʏɪᴢᴀ ᴍᴅ*`
         }, { quoted: anony });
 
         await conn.sendMessage(from, { react: { text: '✅', key: mek.key } });
@@ -334,9 +302,6 @@ async function handleFilter(conn, mek, m, { from, reply, command }) {
     }
 }
 
-// ──────────────────────────────────────────────────────────────
-// AUTO-REGISTER FILTERS
-// ──────────────────────────────────────────────────────────────
 for (const cmdName of Object.keys(AI_FILTERS)) {
     cmd({
         pattern: cmdName,
@@ -390,7 +355,6 @@ Object.entries(aiModels).forEach(([alias, endpoint]) => {
                 throw new Error('ꜰᴀɪʟᴇᴅ ᴛᴏ ɢᴇᴛ ʀᴇsᴘᴏɴsᴇ ꜰʀᴏᴍ ᴀɪ.');
             }
 
-            // Handle different response structures (result might be string or object)
             const responseText = typeof data.result === 'string' ? data.result : (data.result.response || data.result.text || JSON.stringify(data.result));
 
             await conn.sendMessage(from, { text: responseText }, { quoted: anony });
@@ -404,9 +368,6 @@ Object.entries(aiModels).forEach(([alias, endpoint]) => {
     });
 });
 
-// ─────────────────────────────────────────────
-// VISION AI (Image to Text)
-// ─────────────────────────────────────────────
 cmd({
     pattern: "vision",
     alias: ["analyzeimage", "describeimage"],
@@ -441,9 +402,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// IMAGE GENERATION
-// ─────────────────────────────────────────────
 const imageGenModels = {
     'text2image': 'text2image',
     'flux': 'fluximage',
@@ -469,7 +427,6 @@ Object.entries(imageGenModels).forEach(([alias, endpoint]) => {
             const res = await axios.get(apiUrl);
             const data = res.data;
 
-            // Handle different API response structures for image links
             let imageUrl = null;
             if (data.result) {
                 imageUrl = data.result.image_url || data.result.url || data.result;
@@ -495,9 +452,6 @@ Object.entries(imageGenModels).forEach(([alias, endpoint]) => {
 });
 ;
 
-// ─────────────────────────────────────────────
-// VEO3 TEXT TO VIDEO
-// ─────────────────────────────────────────────
 cmd({
     pattern: "veo3",
     alias: ["text2video", "t2v"],
@@ -512,8 +466,7 @@ cmd({
     try {
         await conn.sendMessage(from, { react: { text: '🎬', key: mek.key } });
         await reply("🎬 ɢᴇɴᴇʀᴀᴛɪɴɢ ᴠɪᴅᴇᴏ... ᴛʜɪꜱ ᴍᴀʏ ᴛᴀᴋᴇ ᴀ ᴡʜɪʟᴇ.");
-        
-        // Note: Endpoint expects POST based on screenshot
+
         const apiUrl = `https://api.princetechn.com/api/ai/veo3`;
         const res = await axios.post(apiUrl, {
             apikey: "prince",
@@ -547,9 +500,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// AUDIO TRANSCRIPTION
-// ─────────────────────────────────────────────
 cmd({
     pattern: "transcribe",
     alias: ["stt", "whisper"],
