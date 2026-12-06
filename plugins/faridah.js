@@ -1,6 +1,3 @@
-// ─────────────────────────────────────────────
-// IMPORTS
-// ─────────────────────────────────────────────
 const axios = require('axios');
 const fetch = require('node-fetch');
 const fs = require('fs');
@@ -11,14 +8,10 @@ const { toAudio, toPTT } = require('../lib/converter');
 const { cmd } = require('../command');
 const { anony } = require('../lib/ridzcoder');
 
-// ─────────────────────────────────────────────
-// HELPERS
-// ─────────────────────────────────────────────
 function getRandom(ext) {
     return `${Math.floor(Math.random() * 10000)}${ext}`;
 }
 
-// Helper to send a generated ephoto360 image
 async function handleEphoto360(conn, mek, from, reply, text, prefix, endpoint, title) {
     if (!text) return reply(`📌 *ᴜꜱᴀɢᴇ:* ${prefix}${endpoint} <ᴛᴇxᴛ>`);
     try {
@@ -29,7 +22,7 @@ async function handleEphoto360(conn, mek, from, reply, text, prefix, endpoint, t
 
         await conn.sendMessage(from, {
             image: { url: data.result.image_url },
-            caption: `✨ *${title}*\n\n> ${global.wm || 'ᴘʀɪᴍᴇ ʀɪᴅᴢ'}`
+            caption: `✨ *${title}*\n\n> ${global.wm || 'ᴋᴀʏɪᴢᴀ ᴍᴅ'}`
         }, { quoted: anony });
 
         await conn.sendMessage(from, { react: { text: "✅", key: mek.key } });
@@ -40,7 +33,6 @@ async function handleEphoto360(conn, mek, from, reply, text, prefix, endpoint, t
     }
 }
 
-// Helper for audio effects
 async function handleAudioEffect(conn, mek, m, { from, reply, prefix, command }, ffmpegFilter) {
     try {
         const quoted = m.quoted ? m.quoted : null;
@@ -77,11 +69,6 @@ async function handleAudioEffect(conn, mek, m, { from, reply, prefix, command },
     }
 }
 
-// ─────────────────────────────────────────────
-// TOOLS
-// ─────────────────────────────────────────────
-
-// --- TRACK IP ---
 cmd({
     pattern: "trackip",
     react: "🌐",
@@ -97,7 +84,7 @@ cmd({
 
         const formatIPInfo = (info) => {
             return `
-╭──⧼♛ *ɪᴘ ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ*
+╭──⧼♛ *ᴋᴀʏɪᴢᴀ ᴍᴅ ɪᴘ ɪɴꜰᴏʀᴍᴀᴛɪᴏɴ*
 │┃ ♛• ɪᴘ: ${info.ip || 'ɴ/ᴀ'}
 │┃ ♛• ᴄᴏɴᴛɪɴᴇɴᴛ: ${info.continent || 'ɴ/ᴀ'}
 │┃ ♛• ᴄᴏᴜɴᴛʀʏ: ${info.country || 'ɴ/ᴀ'} (${info.country_code || 'ɴ/ᴀ'})
@@ -108,7 +95,8 @@ cmd({
 │┃ ♛• ᴏʀɢ: ${info.connection?.org || 'ɴ/ᴀ'}
 │┃ ♛• ᴛɪᴍᴇᴢᴏɴᴇ: ${info.timezone?.id || 'ɴ/ᴀ'}
 │┃ ♛• ᴄᴜʀʀᴇɴᴛ ᴛɪᴍᴇ: ${info.timezone?.current_time || 'ɴ/ᴀ'}
-╰────────────────≽`;
+╰────────────────≽
+> ᴋᴀʏɪᴢᴀ ᴍᴅ ʙʀᴏᴜɢʜᴛ ᴛᴏ ʏᴏᴜ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ`;
         };
 
         if (!res.success) throw new Error(`ɪᴘ ${q} ɴᴏᴛ ꜰᴏᴜɴᴅ!`);
@@ -122,7 +110,6 @@ cmd({
     }
 });
 
-// --- CEK ID CHANNEL ---
 cmd({
     pattern: "cekidch",
     alias: ["idch"],
@@ -140,13 +127,14 @@ cmd({
         let res = await conn.newsletterMetadata("invite", result);
 
         let teks = `
-╭──⧼♛ *ᴘʀɪᴍᴇ ʀɪᴅᴢ ᴄʜ ɪᴅ*
+╭──⧼♛ ᴋᴀʏɪᴢᴀ ᴍᴅ ᴄʜ ɪᴅ*
 │┃ ♛*ɪᴅ:* ${res.id}
 │┃ ♛*ɴᴀᴍᴇ:* ${res.name}
 │┃ ♛*ᴛᴏᴛᴀʟ ꜰᴏʟʟᴏᴡᴇʀs:* ${res.subscribers}
 │┃ ♛*sᴛᴀᴛᴜs:* ${res.state}
 │┃ ♛*ᴠᴇʀɪꜰɪᴇᴅ:* ${res.verification == "VERIFIED" ? "✅ ᴠᴇʀɪꜰɪᴇᴅ" : "❌ ɴᴏᴛ ᴠᴇʀɪꜰɪᴇᴅ"}
-╰────────────────≽`;
+╰────────────────≽
+> ᴋᴀʏɪᴢᴀ ᴍᴅ ʙʀᴏᴜɢʜᴛ ᴛᴏ ʏᴏᴜ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ`;
 
         return reply(teks);
     } catch (error) {
@@ -155,7 +143,6 @@ cmd({
     }
 });
 
-// --- OBFUSCATE (placeholder, needs obfuscateJS defined) ---
 cmd({
     pattern: "obfuscate",
     react: "🔒",
@@ -190,7 +177,7 @@ cmd({
         await conn.sendMessage(from, {
             document: fs.readFileSync(obfuscatedFile),
             mimetype: "text/javascript",
-            fileName: "nemesis.js"
+            fileName: "kayiza.js"
         });
 
         await fs.promises.unlink(tempFile);
@@ -200,7 +187,6 @@ cmd({
     }
 });
 
-// --- FILTER VCF ---
 cmd({
     pattern: "filtervcf",
     alias: ["cleanvcf"],
@@ -243,20 +229,19 @@ cmd({
         const filteredVcf = validContacts.join('\nEND:VCARD\n') + (validContacts.length > 0 ? '\nEND:VCARD' : '');
 
         await conn.sendMessage(from, {
-            text: `╭──⧼♛ *ᴠᴄꜰ ꜰɪʟᴛᴇʀɪɴɢ ᴄᴏᴍᴘʟᴇᴛᴇ*\n│┃ ♛ ᴛᴏᴛᴀʟ: ${vCards.length}\n│┃ ♛ ᴠᴀʟɪᴅ: ${validContacts.length}\n│┃ ♛ ʀᴇᴍᴏᴠᴇᴅ: ${invalidContacts.length}\n╰────────────────≽`
+            text: `╭──⧼♛ *ᴋᴀʏɪᴢᴀ ᴍᴅ ᴠᴄꜰ ꜰɪʟᴛᴇʀɪɴɢ ᴄᴏᴍᴘʟᴇᴛᴇ*\n│┃ ♛ ᴛᴏᴛᴀʟ: ${vCards.length}\n│┃ ♛ ᴠᴀʟɪᴅ: ${validContacts.length}\n│┃ ♛ ʀᴇᴍᴏᴠᴇᴅ: ${invalidContacts.length}\n╰────────────────≽\n> ᴋᴀʏɪᴢᴀ ᴍᴅ ʙʀᴏᴜɢʜᴛ ᴛᴏ ʏᴏᴜ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ`
         }, { quoted: anony });
 
         await conn.sendMessage(from, {
             document: Buffer.from(filteredVcf),
             mimetype: "text/x-vcard",
-            fileName: "filtered_contacts.vcf"
+            fileName: "kayiza.vcf"
         });
     } catch (error) {
         await conn.sendMessage(from, { text: `❌ *ᴇʀʀᴏʀ:* ${error.message}` }, { quoted: anony });
     }
 });
 
-// --- QR CODE ---
 cmd({
     pattern: "qrcode",
     alias: ["qr"],
@@ -276,7 +261,6 @@ cmd({
     }
 });
 
-// --- SCREENSHOTS ---
 ['ssphone', 'sspc2', 'sstab2', 'ssweb2'].forEach(endpoint => {
     const meta = {
         'ssphone': { alias: ['ssmobile2', 'ssmobileweb'], react: '📱', title: 'ᴘʜᴏɴᴇ', api: 'ssphone' },
@@ -310,7 +294,6 @@ cmd({
     });
 });
 
-// --- LYRICS ---
 cmd({
     pattern: "lyrics",
     alias: ["lyric"],
@@ -348,9 +331,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// INFO
-// ─────────────────────────────────────────────
 cmd({
     pattern: "dev",
     alias: ["developer"],
@@ -361,7 +341,7 @@ cmd({
     filename: __filename
 }, async (conn, mek, m, { from }) => {
     try {
-        const devInfo = { name: "ʀɪᴅᴢ ᴄᴏᴅᴇʀ", number: "256777205718", organization: "ᴘʀɪᴍᴇ ʀɪᴅᴢ", note: "ʙᴏᴛ ᴅᴇᴠᴇʟᴏᴘᴇʀ" };
+        const devInfo = { name: "ʀɪᴅᴢ ᴄᴏᴅᴇʀ", number: "256777205718", organization: "ᴋᴀʏɪᴢᴀ ᴍᴅ", note: "ʙᴏᴛ ᴅᴇᴠᴇʟᴏᴘᴇʀ" };
         const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${devInfo.name}\nORG:${devInfo.organization}\nTEL;type=CELL;type=VOICE;waid=${devInfo.number}:+${devInfo.number}\nNOTE:${devInfo.note}\nEND:VCARD`;
         await conn.sendMessage(from, { contacts: { displayName: devInfo.name, contacts: [{ displayName: devInfo.name, vcard }] } }, { quoted: anony });
     } catch (e) {
@@ -400,12 +380,12 @@ cmd({
 }, async (conn, mek, m, { from }) => {
     try {
         const repoOwner = "ridzcoder";
-        const repoName = "PRIME-RIDZ";
+        const repoName = "KAYIZA-MD";
         const apiUrl = `https://api.github.com/repos/${repoOwner}/${repoName}`;
-        const { data } = await axios.get(apiUrl, { timeout: 5000, headers: { 'User-Agent': 'PRIME-RIDZ' } });
+        const { data } = await axios.get(apiUrl, { timeout: 5000, headers: { 'User-Agent': 'KAYIZA-MD' } });
 
         const repoInfo = `
-╭──⧼♛ *ᴘʀɪᴍᴇ ʀɪᴅᴢ ʀᴇᴘᴏsɪᴛᴏʀʏ* ♛⧽──≽
+╭──⧼♛ *ᴋᴀʏɪᴢᴀ ᴍᴅ ʀᴇᴘᴏsɪᴛᴏʀʏ* ♛⧽──≽
 │┃ ♛ *ʀᴇᴘᴏ*: ${data.name || repoName}
 │┃ ♛ *ᴏᴡɴᴇʀ*: ${repoOwner}
 │┃ ♛ *ᴅᴇsᴄ*: ${data.description || 'ɴᴏ ᴅᴇsᴄʀɪᴘᴛɪᴏɴ'}
@@ -414,16 +394,17 @@ cmd({
 │┃ ♛ *ɪssᴜᴇs*: ${data.open_issues_count || 0}
 │┃ ♛ *ʟᴀɴɢᴜᴀɢᴇ*: ${data.language || 'ɴ/ᴀ'}
 │┃ ♛ *ʟɪɴᴋ*: https://github.com/${repoOwner}/${repoName}
-╰────────────────≽`;
+╰────────────────≽
+> ᴋᴀʏɪᴢᴀ ᴍᴅ ʙʀᴏᴜɢʜᴛ ᴛᴏ ʏᴏᴜ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ`;
 
         await conn.sendMessage(from, {
             text: repoInfo,
             contextInfo: {
                 mentionedJid: [m.sender],
                 externalAdReply: {
-                    title: "🌟 ᴘʀɪᴍᴇ ʀɪᴅᴢ",
+                    title: "🌟 ᴋᴀʏɪᴢᴀ ᴍᴅ",
                     body: `⭐ ${data.stargazers_count || 0} sᴛᴀʀs | 🍴 ${data.forks_count || 0} ꜰᴏʀᴋs`,
-                    thumbnailUrl: 'https://files.catbox.moe/oyadfh.png',
+                    thumbnailUrl: 'https://files.catbox.moe/l6omns.png',
                     sourceUrl: `https://github.com/${repoOwner}/${repoName}`,
                     mediaType: 1,
                     renderLargerThumbnail: true
@@ -433,15 +414,12 @@ cmd({
     } catch (error) {
         console.error('ʀᴇᴘᴏ ᴇʀʀᴏʀ:', error);
         await conn.sendMessage(from, {
-            text: `╭──⧼♛ *ᴘʀɪᴍᴇ ʀɪᴅᴢ ʀᴇᴘᴏ* ♛⧽──≽\n│┃ ♛ https://github.com/ridzcoder/PRIME-RIDZ\n╰────────────────≽\n\n✨ @${m.sender.split("@")[0]} *ᴠɪsɪᴛ ᴛʜᴇ ʀᴇᴘᴏ ᴛᴏ ⭐ sᴛᴀʀ!*`,
+            text: `╭──⧼♛ *ᴋᴀʏɪᴢᴀ ᴍᴅ ʀᴇᴘᴏ* ♛⧽──≽\n│┃ ♛ https://github.com/ridzcoder/KAYIZA-MD\n╰────────────────≽\n\n✨ @${m.sender.split("@")[0]} *ᴠɪsɪᴛ ᴛʜᴇ ʀᴇᴘᴏ ᴛᴏ ⭐ sᴛᴀʀ!*`,
             contextInfo: { mentionedJid: [m.sender] }
         }, { quoted: anony });
     }
 });
 
-// ─────────────────────────────────────────────
-// RELIGION
-// ─────────────────────────────────────────────
 cmd({
     pattern: "verse",
     alias: ["dailyverse", "bibleverse"],
@@ -478,9 +456,6 @@ cmd({
     conn.sendMessage(from, { text: `🕌 *ʜᴀᴅɪᴛʜ ᴏꜰ ᴛʜᴇ ᴅᴀʏ*\n\n${random}` }, { quoted: anony });
 });
 
-// ─────────────────────────────────────────────
-// FUN
-// ─────────────────────────────────────────────
 cmd({
     pattern: "lovetest",
     alias: ["love"],
@@ -544,9 +519,6 @@ cmd({
     } catch (error) { console.error(error); }
 });
 
-// ─────────────────────────────────────────────
-// AUDIO EFFECTS (all using the helper)
-// ─────────────────────────────────────────────
 const audioEffects = {
     bass: '-af equalizer=f=54:width_type=o:width=2:g=20',
     blown: '-af atempo=4/4,asetrate=44500*2/3',
@@ -580,7 +552,6 @@ Object.entries(audioEffects).forEach(([name, filter]) => {
     });
 });
 
-// --- To Voice Note ---
 cmd({
     pattern: "toptt",
     alias: ["tovn"],
@@ -605,9 +576,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// LOGO MAKER (auto-generated)
-// ─────────────────────────────────────────────
 const logoCommands = [
     { p: 'glossysilver', a: ['glossy'], t: 'ɢʟᴏꜱꜱʏ ꜱɪʟᴠᴇʀ' },
     { p: 'writetext', a: ['wtext'], t: 'ᴡʀɪᴛᴇ ᴛᴇxᴛ' },
