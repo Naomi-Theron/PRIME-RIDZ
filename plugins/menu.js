@@ -3,8 +3,8 @@ const { cmd, commands } = require('../command');
 const { runtime } = require('../lib/functions');
 
 const NEWSLETTER_JID = '120363404529319592@newsletter';
-const FALLBACK_IMAGE = 'https://files.catbox.moe/7zfdcq.jpg';
-const WEBSITE = 'https://ridzcoder.xyz';
+const FALLBACK_IMAGE = 'https://files.catbox.moe/rdls43.png';
+const WEBSITE = 'https://rclabs.name.ng';
 
 const menuImage = () => ({ url: config.MENU_IMAGE_URL || FALLBACK_IMAGE });
 
@@ -19,7 +19,6 @@ const forwardedContext = (m) => ({
     }
 });
 
-// Group the loaded commands by category, commands sorted A-Z (same rule the old menu used)
 const getCategories = () => {
     const categories = {};
     Object.values(commands).forEach((cmdObj) => {
@@ -43,7 +42,7 @@ const buildHeader = () => {
 *├▢ ☁️ ᴘʟᴀᴛꜰᴏʀᴍ:* ʀɪᴅᴢʜᴏꜱᴛ
 *├▢ 📦 ᴘʀᴇꜰɪx:* ${config.PREFIX}
 *├▢ ⚙️ ᴍᴏᴅᴇ:* ${config.MODE}
-*├▢ 🏷️ ᴠᴇʀsɪᴏɴ:* 3.0.0 ʙᴇᴛᴀ
+*├▢ 🏷️ ᴠᴇʀsɪᴏɴ:* 2.0.0 ʙᴇᴛᴀ
 *╰─────────────────⭓*\n\n`;
 };
 
@@ -56,7 +55,6 @@ const buildCategoryBlock = (category, cmds) => {
     return block;
 };
 
-// Image + caption, no buttons (the classic menu)
 const sendTextMenu = (conn, from, mek, m, caption) =>
     conn.sendMessage(from, {
         image: menuImage(),
@@ -64,14 +62,11 @@ const sendTextMenu = (conn, from, mek, m, caption) =>
         contextInfo: forwardedContext(m)
     }, { quoted: mek });
 
-// Image + caption + buttons (native flow, supported by the t3rri-1 Baileys fork).
-// Every button id is a command, so a tap runs it (index.js turns button replies into commands).
 const sendButtonMenu = (conn, from, mek, m, categories) => {
     const p = config.PREFIX;
     const names = Object.keys(categories).sort();
 
-    // WhatsApp lists hold about 10 rows per section
-    const sections = [];
+        const sections = [];
     for (let i = 0; i < names.length; i += 10) {
         sections.push({
             title: i === 0 ? '📂 Command categories' : `📂 More categories (${i / 10 + 1})`,
@@ -107,8 +102,6 @@ const buildFullMenu = (categories) => {
     return dec + `${config.DESCRIPTION}`;
 };
 
-// .menu            -> button menu
-// .menu <category> -> the commands of that category
 cmd({
     pattern: "menu",
     alias: ["buttons"],
@@ -137,7 +130,7 @@ async (conn, mek, m, { from, q, reply }) => {
         try {
             await sendButtonMenu(conn, from, mek, m, categories);
         } catch (err) {
-            // never leave the chat without a menu: fall back to the classic one
+            
             console.log('Button menu failed, sending the classic menu:', err);
             await sendTextMenu(conn, from, mek, m, buildFullMenu(categories));
         }
@@ -147,7 +140,6 @@ async (conn, mek, m, { from, q, reply }) => {
     }
 });
 
-// .allmenu -> every command in one message (the old .menu)
 cmd({
     pattern: "allmenu",
     alias: ["fullmenu"],
