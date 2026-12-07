@@ -203,7 +203,7 @@ if (!config.SESSION_ID && (!config.OWNER_NUMBER || config.OWNER_NUMBER.toString(
 }
 
 async function connectToWA() {
-  console.log("[👑] ᴘʀɪᴍᴇ ʀɪᴅᴢ ᴄᴏɴɴᴇᴄᴛɪɴɢ ᴛᴏ ᴡʜᴀᴛsᴀᴘᴘ ⏳️...");
+  console.log("[👑] ᴋᴀʏɪᴢᴀ ᴍᴅ ᴄᴏɴɴᴇᴄᴛɪɴɢ ᴛᴏ ᴡʜᴀᴛsᴀᴘᴘ ⏳️...");
 
   const creds = await loadSession();
 
@@ -270,7 +270,7 @@ async function connectToWA() {
         console.log('[👑] ᴄᴏɴɴᴇᴄᴛɪᴏɴ ᴄʟᴏsᴇᴅ, ᴘʟᴇᴀsᴇ ᴄʜᴀɴɢᴇ sᴇssɪᴏɴ ɪᴅ');
       }
     } else if (connection === 'open') {
-      console.log('ᴘʀɪᴍᴇ ʀɪᴅᴢ ᴄᴏɴɴᴇᴄᴛᴇᴅ ᴛᴏ ᴡʜᴀᴛsᴀᴘᴘ ✅');
+      console.log('ᴋᴀʏɪᴢᴀ ᴍᴅ ᴄᴏɴɴᴇᴄᴛᴇᴅ ᴛᴏ ᴡʜᴀᴛsᴀᴘᴘ ✅');
 
       const pluginPath = path.join(__dirname, 'plugins');
       if (fs.existsSync(pluginPath)) {
@@ -283,7 +283,7 @@ async function connectToWA() {
             }
           }
         });
-        console.log('[👑] ᴘʟᴜɢɪɴs ɪɴsᴛᴀʟʟᴇᴅ sᴜᴄᴄᴇssꜰᴜʟʟʏ ✅');
+        console.log('[👑] ᴋᴀʏɪᴢᴀ ᴍᴅ ᴘʟᴜɢɪɴs ɪɴsᴛᴀʟʟᴇᴅ sᴜᴄᴄᴇssꜰᴜʟʟʏ ✅');
       }
 
       try {
@@ -294,24 +294,24 @@ async function connectToWA() {
 
       try {
         const upMessage = `
-*ᴄᴏɴɴᴇᴄᴛᴇᴅ sᴜᴄᴄᴇsғᴜʟʟʏ🧚‍♀️✅*
+*ᴋᴀʏɪᴢᴀ ᴍᴅ ᴄᴏɴɴᴇᴄᴛᴇᴅ sᴜᴄᴄᴇsғᴜʟʟʏ🧚‍♀️✅*
 
-> *ᴛʜᴀɴᴋs ꜰᴏʀ ᴜsɪɴɢ ᴘʀɪᴍᴇ ʀɪᴅᴢ* > *_ʏᴏᴜʀ ᴘʀᴇꜰɪx : ${prefix}_*
+> *ᴛʜᴀɴᴋs ꜰᴏʀ ᴜsɪɴɢ ᴋᴀʏɪᴢᴀ ᴍᴅ* > *_ʏᴏᴜʀ ᴘʀᴇꜰɪx : ${prefix}_*
 > *_ᴄᴜʀʀᴇɴᴛ ᴍᴏᴅᴇ : ${config.MODE}_*
 > *ᴅᴏɴᴛ ꜰᴏʀɢᴇᴛ ᴛᴏ ɢɪᴠᴇ sᴛᴀʀ ᴛᴏ ʀᴇᴘᴏ ⬇️*🌟
-> https://github.com/ridzcoder/PRIME-RIDZ 
+> https://github.com/ridzcoder/KAYIZA-MD 
 
-> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ*`;
+> ᴋᴀʏɪᴢᴀ ᴍᴅ ʙʀᴏᴜɢʜᴛ ᴛᴏ ʏᴏᴜ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ`;
 
         await conn.sendMessage(conn.user.id, {
-          image: { url: `https://files.catbox.moe/oyadfh.png` },
+          image: { url: `https://files.catbox.moe/rdls43.png` },
           caption: upMessage,
           contextInfo: {
             forwardingScore: 5,
             isForwarded: true,
             forwardedNewsletterMessageInfo: {
               newsletterJid: '120363404529319592@newsletter',
-              newsletterName: "ᴘʀɪᴍᴇ ʀɪᴅᴢ",
+              newsletterName: "ᴋᴀʏɪᴢᴀ ᴍᴅ",
               serverMessageId: 143
             }
           }
