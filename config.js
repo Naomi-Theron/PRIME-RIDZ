@@ -12,7 +12,7 @@ module.exports = {
 SESSION_ID: process.env.SESSION_ID || "",
 PREFIX: getConfig("PREFIX") || ".",
 CHATBOT: getConfig("CHATBOT") || "off",
-BOT_NAME: process.env.BOT_NAME || getConfig("BOT_NAME") || "ᴘʀɪᴍᴇ ʀɪᴅᴢ",
+BOT_NAME: process.env.BOT_NAME || getConfig("BOT_NAME") || "ᴋᴀʏɪᴢᴀ ᴍᴅ",
 MODE: getConfig("MODE") || process.env.MODE || "public",// Bot mode: public/private/group/inbox
 BAILEYS: process.env.BAILEYS || "@whiskeysockets/baileys",
 
@@ -30,9 +30,9 @@ DEVELOPER_NUMBER: '256777205718@s.whatsapp.net',
 
 AUTO_REPLY: process.env.AUTO_REPLY || "false",
 AUTO_STATUS_REPLY: process.env.AUTO_STATUS_REPLY || "true",
-AUTO_STATUS_MSG: process.env.AUTO_STATUS_MSG || "*ᴘʀɪᴍᴇ ʀɪᴅᴢ ʜᴀꜱ ᴠɪᴇᴡᴇᴅ ʏᴏᴜʀ ꜱᴛᴀᴛᴜꜱ 🧚‍♀️*",
+AUTO_STATUS_MSG: process.env.AUTO_STATUS_MSG || "*ᴋᴀʏɪᴢᴀ ᴍᴅ ʜᴀꜱ ᴠɪᴇᴡᴇᴅ ʏᴏᴜʀ ꜱᴛᴀᴛᴜꜱ 🧚‍♀️*",
 READ_MESSAGE: process.env.READ_MESSAGE || "false",
-REJECT_MSG: process.env.REJECT_MSG || "> *Hello am Ridz  Assistant📞 🙃Your call could not be completed as you lack the necessary authorization to contact this number.📵*",
+REJECT_MSG: process.env.REJECT_MSG || "> *Hello am kayiza  Assistant📞 🙃Your call could not be completed as you lack the necessary authorization to contact this number.📵*",
 
 
 // = REACTION & STICKER SETTINGS =
@@ -67,7 +67,7 @@ PM_BLOCKER: process.env.PM_BLOCKER || "true",
 
 // == BOT BEHAVIOR & APPEARANCE ==
 
-DESCRIPTION: process.env.DESCRIPTION || "> *© ᴘᴏᴡᴇʀᴇᴅ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ*",
+DESCRIPTION: process.env.DESCRIPTION || "> ᴋᴀʏɪᴢᴀ ᴍᴅ ʙʀᴏᴜɢʜᴛ ᴛᴏ ʏᴏᴜ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ",
 PUBLIC_MODE: process.env.PUBLIC_MODE || "true",
 ALWAYS_ONLINE: process.env.ALWAYS_ONLINE || "true",
 AUTO_STATUS_REACT: process.env.AUTO_STATUS_REACT || "true", 
