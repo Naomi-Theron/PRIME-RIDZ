@@ -2,14 +2,11 @@ const axios = require('axios');
 const { cmd } = require('../command');
 const { anony } = require('../lib/ridzcoder');
 
-// ─────────────────────────────────────────────
-// SHARED HELPER: Fetch reaction image/GIF
-// ─────────────────────────────────────────────
+
 async function sendReaction(conn, mek, m, { from, reply }, action, emoji = '💫') {
     try {
         await conn.sendMessage(from, { react: { text: emoji, key: mek.key } });
 
-        // Try multiple endpoints in case one is down
         const endpoints = [
             `https://api.waifu.pics/sfw/${action}`,
             `https://api.otakugifs.xyz/gif?reaction=${action}&format=gif`,
@@ -25,7 +22,6 @@ async function sendReaction(conn, mek, m, { from, reply }, action, emoji = '💫
                 const res = await axios.get(url, { timeout: 8000 });
                 const data = res.data;
                 
-                // Parse common response structures
                 if (data.url) { imageUrl = data.url; source = 'waifu.pics'; }
                 else if (data.data?.url) { imageUrl = data.data.url; source = 'otakugifs'; }
                 else if (data.results && data.results[0]?.url) { imageUrl = data.results[0].url; source = 'nekos.best'; }
@@ -42,8 +38,7 @@ async function sendReaction(conn, mek, m, { from, reply }, action, emoji = '💫
             await conn.sendMessage(from, { react: { text: '❌', key: mek.key } });
             return reply(`❌ ᴄᴏᴜʟᴅ ɴᴏᴛ ꜰᴇᴛᴄʜ *${action.toUpperCase()}* ʀᴇᴀᴄᴛɪᴏɴ ɪᴍᴀɢᴇ.`);
         }
-
-        // Build caption with user mentions
+        
         const mentioned = m.mentionedJid?.[0] || (m.quoted?.sender) || null;
         const senderName = `@${mek.sender.split('@')[0]}`;
         const targetName = mentioned ? `@${mentioned.split('@')[0]}` : null;
@@ -117,35 +112,32 @@ async function sendReaction(conn, mek, m, { from, reply }, action, emoji = '💫
     }
 }
 
-// ─────────────────────────────────────────────
-// AUTO-GENERATE ALL REACTION COMMANDS
-// ─────────────────────────────────────────────
 const reactions = [
-    // Kiss variants
+
     { pattern: 'kiss', aliases: ['cium', 'beso'], emoji: '💋' },
-    // Hug
+
     { pattern: 'hug', aliases: ['hugs'], emoji: '🤗' },
-    // Slap
+
     { pattern: 'slap', aliases: ['slapping'], emoji: '👋' },
-    // Pat
+
     { pattern: 'pat', aliases: ['headpat', 'pet'], emoji: '🫳' },
-    // Poke
+
     { pattern: 'poke', aliases: ['pokes'], emoji: '👉' },
-    // Smile
+
     { pattern: 'smile', aliases: ['smiling'], emoji: '😊' },
-    // Wave
+
     { pattern: 'wave', aliases: ['waving', 'bye'], emoji: '👋' },
-    // Cuddle
+
     { pattern: 'cuddle', aliases: ['snuggle'], emoji: '🫂' },
-    // Highfive
+
     { pattern: 'highfive', aliases: ['high-five', 'hi5'], emoji: '🙌' },
-    // Lick
+    
     { pattern: 'lick', aliases: ['licking'], emoji: '👅' },
-    // Bite
+
     { pattern: 'bite', aliases: ['biting'], emoji: '🦷' },
-    // Glomp
+
     { pattern: 'glomp', aliases: ['tacklehug'], emoji: '🫂' },
-    // Bonk
+
     { pattern: 'bonk', aliases: ['hit'], emoji: '🔨' },
     // Yeet
     { pattern: 'yeet', aliases: ['throw'], emoji: '🚀' },
@@ -211,7 +203,6 @@ const reactions = [
     { pattern: 'bully', aliases: ['bullying'], emoji: '😠' }
 ];
 
-// Register each reaction as a standalone command
 reactions.forEach(({ pattern, aliases, emoji }) => {
     cmd({
         pattern,
@@ -226,9 +217,6 @@ reactions.forEach(({ pattern, aliases, emoji }) => {
     });
 });
 
-// ─────────────────────────────────────────────
-// AI IMAGE GENERATOR
-// ─────────────────────────────────────────────
 cmd({
     pattern: "generate",
     alias: ["imagine", "aiimage"],
