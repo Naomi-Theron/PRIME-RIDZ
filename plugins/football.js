@@ -3,14 +3,8 @@ const axios = require('axios');
 const { cmd } = require('../command');
 const { anony } = require('../lib/ridzcoder');
 
-// ─────────────────────────────────────────────
-// GLOBAL API BASE
-// ─────────────────────────────────────────────
 const API = global.api || 'https://api.princetechn.com/api';
 
-// ─────────────────────────────────────────────
-// HELPERS
-// ─────────────────────────────────────────────
 function getLeaguePath(leagueCode) {
     const leagueMap = {
         'PL': 'epl', 'CL': 'ucl', 'PD': 'laliga', 'BL1': 'bundesliga',
@@ -74,9 +68,6 @@ function buildOtherMatchesSection(otherMatches, liveMatches, finishedMatches) {
     return section;
 }
 
-// ─────────────────────────────────────────────
-// STANDINGS
-// ─────────────────────────────────────────────
 async function formatStandings(leagueCode, leagueName, conn, mek, m, { from, reply }) {
     try {
         const leaguePath = getLeaguePath(leagueCode);
@@ -111,9 +102,6 @@ async function formatStandings(leagueCode, leagueName, conn, mek, m, { from, rep
     }
 }
 
-// ─────────────────────────────────────────────
-// MATCHES
-// ─────────────────────────────────────────────
 async function formatMatches(leagueCode, leagueName, conn, mek, m, { reply }) {
     try {
         const leaguePath = getLeaguePath(leagueCode);
@@ -138,9 +126,6 @@ async function formatMatches(leagueCode, leagueName, conn, mek, m, { reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// TOP SCORERS
-// ─────────────────────────────────────────────
 async function formatTopScorers(leagueCode, leagueName, conn, mek, m, { reply }) {
     try {
         const leaguePath = getLeaguePath(leagueCode);
@@ -161,9 +146,6 @@ async function formatTopScorers(leagueCode, leagueName, conn, mek, m, { reply })
     }
 }
 
-// ─────────────────────────────────────────────
-// UPCOMING MATCHES
-// ─────────────────────────────────────────────
 async function formatUpcomingMatches(leagueCode, leagueName, conn, mek, m, { reply }) {
     try {
         const leaguePath = getLeaguePath(leagueCode);
@@ -199,9 +181,6 @@ async function formatUpcomingMatches(leagueCode, leagueName, conn, mek, m, { rep
     }
 }
 
-// ─────────────────────────────────────────────
-// SEARCH TEAM
-// ─────────────────────────────────────────────
 async function searchTeam(query, conn, mek, m, { reply }) {
     try {
         if (!query) return reply("❌ ᴘʟᴇᴀsᴇ ᴘʀᴏᴠɪᴅᴇ ᴀ ᴛᴇᴀᴍ ɴᴀᴍᴇ.");
@@ -224,9 +203,6 @@ async function searchTeam(query, conn, mek, m, { reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// SEARCH PLAYER
-// ─────────────────────────────────────────────
 async function searchPlayer(query, conn, mek, m, { from, reply }) {
     try {
         if (!query) return reply("*ᴘʟᴇᴀsᴇ ᴘʀᴏᴠɪᴅᴇ ᴀ ᴘʟᴀʏᴇʀ ɴᴀᴍᴇ.*");
@@ -247,9 +223,6 @@ async function searchPlayer(query, conn, mek, m, { from, reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// SEARCH VENUE
-// ─────────────────────────────────────────────
 async function searchVenue(query, conn, mek, m, { from, reply }) {
     try {
         if (!query) return reply("❌ ᴘʟᴇᴀsᴇ ᴘʀᴏᴠɪᴅᴇ ᴀ ᴠᴇɴᴜᴇ ɴᴀᴍᴇ.");
@@ -271,9 +244,6 @@ async function searchVenue(query, conn, mek, m, { from, reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// HEAD TO HEAD
-// ─────────────────────────────────────────────
 async function getHeadToHead(team1, team2, conn, mek, m, { reply }) {
     try {
         const query = `${team1} vs ${team2}`;
@@ -311,9 +281,6 @@ async function getHeadToHead(team1, team2, conn, mek, m, { reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// GAME EVENTS SEARCH
-// ─────────────────────────────────────────────
 async function searchGameEvents(query, conn, mek, m, { reply }) {
     try {
         if (!query || !query.trim()) return reply("❌ ᴘʟᴇᴀsᴇ ᴘʀᴏᴠɪᴅᴇ ᴀ sᴇᴀʀᴄʜ ǫᴜᴇʀʏ.");
@@ -342,9 +309,6 @@ async function searchGameEvents(query, conn, mek, m, { reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// MATCH DETAILS
-// ─────────────────────────────────────────────
 async function getMatchDetails(matchId, conn, mek, m, { reply }) {
     try {
         if (!matchId) return reply("❌ ᴘʟᴇᴀsᴇ ᴘʀᴏᴠɪᴅᴇ ᴀ ᴍᴀᴛᴄʜ ɪᴅ.");
@@ -370,9 +334,6 @@ async function getMatchDetails(matchId, conn, mek, m, { reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// TODAY'S MATCHES
-// ─────────────────────────────────────────────
 async function getTodaysMatches(conn, mek, m, { reply }) {
     try {
         const today = new Date().toISOString().split('T')[0];
@@ -407,9 +368,6 @@ async function getTodaysMatches(conn, mek, m, { reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// LIVE SCORES
-// ─────────────────────────────────────────────
 async function getLiveScores(conn, mek, m, { reply }) {
     try {
         const response = await fetch(`${API}/livescore2`);
@@ -432,9 +390,6 @@ async function getLiveScores(conn, mek, m, { reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// FOOTBALL NEWS
-// ─────────────────────────────────────────────
 async function getFootballNews(conn, mek, m, { reply }) {
     try {
         const response = await fetch(`${API}/football/news`);
@@ -458,9 +413,6 @@ async function getFootballNews(conn, mek, m, { reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// WRESTLING EVENTS
-// ─────────────────────────────────────────────
 async function getWrestlingEvents(conn, mek, m, { reply }) {
     try {
         const { data } = await axios.get(global.wwe2);
@@ -476,9 +428,6 @@ async function getWrestlingEvents(conn, mek, m, { reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// WWE NEWS
-// ─────────────────────────────────────────────
 async function getWWENews(conn, mek, m, { reply }) {
     try {
         const { data } = await axios.get(global.wwe);
@@ -494,9 +443,6 @@ async function getWWENews(conn, mek, m, { reply }) {
     }
 }
 
-// ─────────────────────────────────────────────
-// WWE SCHEDULE
-// ─────────────────────────────────────────────
 async function getWWESchedule(conn, mek, m, { reply }) {
     try {
         const { data } = await axios.get(global.wwe1);
@@ -515,11 +461,6 @@ async function getWWESchedule(conn, mek, m, { reply }) {
     }
 }
 
-// ═════════════════════════════════════════════
-// COMMANDS (Each wraps a helper)
-// ═════════════════════════════════════════════
-
-// Standings for each league
 const standingsLeagues = {
     'epl': ['PL', 'ᴇᴘʟ'], 'ucl': ['CL', 'ᴜᴄʟ'], 'laliga': ['PD', 'ʟᴀʟɪɢᴀ'],
     'bundesliga': ['BL1', 'ʙᴜɴᴅᴇsʟɪɢᴀ'], 'seriea': ['SA', 'sᴇʀɪᴇᴀ'],
@@ -539,7 +480,6 @@ Object.entries(standingsLeagues).forEach(([path, [code, name]]) => {
     });
 });
 
-// Matches per league
 Object.entries(standingsLeagues).forEach(([path, [code, name]]) => {
     cmd({
         pattern: `${path}matches`,
@@ -554,7 +494,6 @@ Object.entries(standingsLeagues).forEach(([path, [code, name]]) => {
     });
 });
 
-// Top scorers per league
 Object.entries(standingsLeagues).forEach(([path, [code, name]]) => {
     cmd({
         pattern: `${path}scorers`,
@@ -569,7 +508,6 @@ Object.entries(standingsLeagues).forEach(([path, [code, name]]) => {
     });
 });
 
-// Upcoming per league
 Object.entries(standingsLeagues).forEach(([path, [code, name]]) => {
     cmd({
         pattern: `${path}upcoming`,
@@ -584,7 +522,6 @@ Object.entries(standingsLeagues).forEach(([path, [code, name]]) => {
     });
 });
 
-// Team search
 cmd({
     pattern: "teamsearch", alias: ["findteam", "team"],
     react: "⚽", desc: "Search for a football team",
@@ -593,7 +530,6 @@ cmd({
     await searchTeam(ctx.q, conn, mek, m, ctx);
 });
 
-// Player search
 cmd({
     pattern: "playersearch", alias: ["findplayer", "player"],
     react: "⚽", desc: "Search for a football player",
@@ -602,7 +538,6 @@ cmd({
     await searchPlayer(ctx.q, conn, mek, m, ctx);
 });
 
-// Venue search
 cmd({
     pattern: "venuesearch", alias: ["findvenue", "venue"],
     react: "🏟️", desc: "Search for a sports venue",
@@ -611,7 +546,6 @@ cmd({
     await searchVenue(ctx.q, conn, mek, m, ctx);
 });
 
-// H2H
 cmd({
     pattern: "h2h", alias: ["headtohead"],
     react: "⚽", desc: "Head-to-head between two teams",
@@ -622,7 +556,6 @@ cmd({
     await getHeadToHead(t1, t2, conn, mek, m, ctx);
 });
 
-// Game events search
 cmd({
     pattern: "gameevents", alias: ["matchevents", "events"],
     react: "🔍", desc: "Search for game events",
@@ -631,7 +564,6 @@ cmd({
     await searchGameEvents(ctx.q, conn, mek, m, ctx);
 });
 
-// Match details
 cmd({
     pattern: "matchdetails", alias: ["matchinfo"],
     react: "⚽", desc: "Get detailed match info by ID",
@@ -640,7 +572,6 @@ cmd({
     await getMatchDetails(ctx.q, conn, mek, m, ctx);
 });
 
-// Today's matches
 cmd({
     pattern: "todaymatches", alias: ["matches", "today"],
     react: "📅", desc: "Get today's football matches",
@@ -649,7 +580,6 @@ cmd({
     await getTodaysMatches(conn, mek, m, ctx);
 });
 
-// Live scores
 cmd({
     pattern: "livescores", alias: ["livescore", "score"],
     react: "🔴", desc: "Get live football scores",
@@ -658,7 +588,6 @@ cmd({
     await getLiveScores(conn, mek, m, ctx);
 });
 
-// Football news
 cmd({
     pattern: "footballnews", alias: ["fnews", "fbnews"],
     react: "📰", desc: "Get latest football news",
@@ -667,7 +596,6 @@ cmd({
     await getFootballNews(conn, mek, m, ctx);
 });
 
-// Wrestling events
 cmd({
     pattern: "wrestlingevents", alias: ["wwe-events", "wevents"],
     react: "🤼", desc: "Get upcoming wrestling events",
@@ -676,7 +604,6 @@ cmd({
     await getWrestlingEvents(conn, mek, m, ctx);
 });
 
-// WWE news
 cmd({
     pattern: "wwenews", alias: ["wwe-news"],
     react: "📰", desc: "Get latest WWE news",
@@ -685,7 +612,6 @@ cmd({
     await getWWENews(conn, mek, m, ctx);
 });
 
-// WWE schedule
 cmd({
     pattern: "wweschedule", alias: ["wwe-schedule", "wschedule"],
     react: "📅", desc: "Get upcoming WWE events",
