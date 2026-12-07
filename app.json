@@ -1,8 +1,8 @@
 {
-  "name": "PRIME-RIDZ",
+  "name": "KAYIZA-MD",
   "description": "Javascript WhatsApp bot made by Ridz Coder",
-  "logo": "https://files.catbox.moe/oyadfh.png",
-  "keywords": ["PRIME RIDZ"],
+  "logo": "https://files.catbox.moe/2g73n8.png",
+  "keywords": ["Kayiza"],
   "success_url": "/",
   "stack": "heroku-24",
   "env": {
@@ -14,7 +14,7 @@
     "STICKER_NAME": {
       "description": "type your sticker pack name.",
       "required": false,
-      "value": "PRIME-RIDZ"
+      "value": "ᴋᴀʏɪᴢᴀ ᴍᴅ"
     },
     "PREFIX": {
       "description": "paste your bot prefix note! Don't apply null prefix.",
@@ -64,7 +64,7 @@
     "AUTO_STATUS_MSG": {
       "description": "Type custom message on status reply",
       "required": true,
-      "value": "*SEEN YOUR STATUS BY PRIME RIDZ*"
+      "value": "*SEEN YOUR STATUS BY KAYIZA-MD*"
     },
     "OWNER_NAME": {
       "description": "Type Bot Owner Name.",
@@ -79,7 +79,7 @@
     "BOT_NAME": {
       "description": "Type here the bot name.",
       "required": false,
-      "value": "PRIME-RIDZ"
+      "value": "ᴋᴀʏɪᴢᴀ ᴍᴅ"
     },
     "ANTI_LINK": {
       "description": "Make it true if you want bot auto remove group link.",
@@ -99,12 +99,12 @@
     "MENU_IMAGE_URL": {
       "description": "add url for mention reply and menu if want.",
       "required": false,
-      "value": "https://files.catbox.moe/oyadfh.png"
+      "value": "https://files.catbox.moe/l6omns.png"
     },
     "DESCRIPTION": {
       "description": "add caption for menu and other",
       "required": false,
-      "value": "*© ᴘᴏᴡᴇʀᴇᴅ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ*"
+      "value": "*> ᴋᴀʏɪᴢᴀ ᴍᴅ ʙʀᴏᴜɢʜᴛ ᴛᴏ ʏᴏᴜ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ*"
     },
     "DELETE_LINKS": {
       "description": "remove links from group automatically without removing member",
