@@ -12,9 +12,6 @@ const {
     generateWAMessageFromContent
 } = require('@whiskeysockets/baileys');
 
-// ─────────────────────────────────────────────
-// HELPER FUNCTIONS
-// ─────────────────────────────────────────────
 async function downloadToBuffer(message, type) {
     const stream = await downloadContentFromMessage(message, type);
     let buffer = Buffer.from([]);
@@ -128,7 +125,7 @@ function detectMediaType(quotedMessage, payload = null) {
 
 function getHelpText() {
     return `
-╭──⧼♛  *ɢʀᴏᴜᴘ sᴛᴀᴛᴜs*
+╭──⧼♛  *ᴋᴀʏɪᴢᴀ ᴍᴅ ɢʀᴏᴜᴘ sᴛᴀᴛᴜs*
 │┃ ♛┃ ♛
 │┃ ♛┃ ♛ ᴄᴏᴍᴍᴀɴᴅs:
 │┃ ♛┃ ♛ .ᴛᴏɢsᴛᴀᴛᴜs / .sᴡɢᴄ / .ɢʀᴏᴜᴘsᴛᴀᴛᴜs / .ᴛᴏsɢʀᴏᴜᴘ
@@ -137,12 +134,10 @@ function getHelpText() {
 │┃ ♛┃ ♛ .ᴛᴏsɢʀᴏᴜᴘ <ᴛᴇxᴛ>
 │┃ ♛┃ ♛ ʀᴇᴘʟʏ ᴛᴏ ᴍᴇᴅɪᴀ/sᴛɪᴄᴋᴇʀ ᴡɪᴛʜ .ᴛᴏsɢʀᴏᴜᴘ
 │┃ ♛┃ ♛ ᴀᴅᴅ ᴄᴀᴘᴛɪᴏɴ ᴀꜰᴛᴇʀ ᴄᴏᴍᴍᴀɴᴅ
-╰─────────────────≽`;
+╰─────────────────≽
+> ᴋᴀʏɪᴢᴀ ᴍᴅ ʙʀᴏᴜɢʜᴛ ᴛᴏ ʏᴏᴜ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ`;
 }
 
-// ─────────────────────────────────────────────
-// LIST ACTIVE USERS
-// ─────────────────────────────────────────────
 cmd({
     pattern: "listactive",
     alias: ["activeusers"],
@@ -167,9 +162,6 @@ cmd({
     await conn.sendMessage(from, { text: message, mentions: activeUsers.map(u => u.jid) }, { quoted: anony });
 });
 
-// ─────────────────────────────────────────────
-// LIST INACTIVE USERS
-// ─────────────────────────────────────────────
 cmd({
     pattern: "listinactive",
     alias: ["inactiveusers"],
@@ -200,9 +192,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// GROUP ACTIVITY
-// ─────────────────────────────────────────────
 cmd({
     pattern: "groupactivity",
     alias: ["activity"],
@@ -252,9 +241,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// KICK INACTIVE
-// ─────────────────────────────────────────────
 cmd({
     pattern: "kickinactive",
     alias: ["removeinactive"],
@@ -311,9 +297,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// VCF
-// ─────────────────────────────────────────────
 cmd({
     pattern: "vcf",
     react: "📇",
@@ -333,7 +316,7 @@ cmd({
             vcard += `BEGIN:VCARD\nVERSION:3.0\nFN:[${noPort++}] +${a.id.split("@")[0]}\nTEL;type=CELL;type=VOICE;waid=${a.id.split("@")[0]}:+${a.id.split("@")[0]}\nEND:VCARD\n`;
         }
 
-        let nmfilect = './contacts.vcf';
+        let nmfilect = './kayiza-md.vcf';
         reply('sᴀᴠɪɴɢ ' + cmiggc.participants.length + ' ᴘᴀʀᴛɪᴄɪᴘᴀɴᴛs ᴄᴏɴᴛᴀᴄᴛ');
         fs.writeFileSync(nmfilect, vcard.trim());
         await sleep(2000);
@@ -341,7 +324,7 @@ cmd({
         await conn.sendMessage(from, {
             document: fs.readFileSync(nmfilect),
             mimetype: 'text/vcard',
-            fileName: 'nemesis.vcf',
+            fileName: 'kayiza-mxd.vcf',
             caption: `\nᴅᴏɴᴇ sᴀᴠɪɴɢ.\nɢʀᴏᴜᴘ ɴᴀᴍᴇ: *${cmiggc.subject}*\nᴄᴏɴᴛᴀᴄᴛs: *${cmiggc.participants.length}*\n> ᴘᴏᴡᴇʀᴇᴅ ʙʏ ${global.botname || 'ɴᴇᴍᴇsɪs ᴍᴅ'}`
         }, { quoted: anony });
 
@@ -351,9 +334,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// APPROVE
-// ─────────────────────────────────────────────
 cmd({
     pattern: "approve",
     react: "✅",
@@ -375,9 +355,6 @@ cmd({
     reply(`*${getSetting ? getSetting(botNumber, 'botname', 'ɴᴇᴍᴇsɪs ᴍᴅ') : 'ɴᴇᴍᴇsɪs ᴍᴅ'} ʜᴀs ᴀᴘᴘʀᴏᴠᴇᴅ ᴀʟʟ ᴘᴇɴᴅɪɴɢ ʀᴇǫᴜᴇsᴛs✅*`);
 });
 
-// ─────────────────────────────────────────────
-// APPROVE ALL
-// ─────────────────────────────────────────────
 cmd({
     pattern: "approveall",
     react: "✅",
@@ -403,9 +380,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// DISAPPROVE ALL
-// ─────────────────────────────────────────────
 cmd({
     pattern: "disapproveall",
     react: "❌",
@@ -431,9 +405,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// SET GROUP PP
-// ─────────────────────────────────────────────
 cmd({
     pattern: "setgrouppp",
     alias: ["setgrouppic"],
@@ -476,9 +447,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// ANTI GROUP MENTION
-// ─────────────────────────────────────────────
 cmd({
     pattern: "antigroupmention",
     alias: ["antigpmention", "agm"],
@@ -500,9 +468,6 @@ cmd({
     reply(`✅ ᴀɴᴛɪ ɢʀᴏᴜᴘ ᴍᴇɴᴛɪᴏɴ ${boolValue ? 'ᴇɴᴀʙʟᴇᴅ' : 'ᴅɪsᴀʙʟᴇᴅ'}`);
 });
 
-// ─────────────────────────────────────────────
-// LIST REQUESTS
-// ─────────────────────────────────────────────
 cmd({
     pattern: "listrequest",
     react: "📋",
@@ -533,9 +498,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// MEDIA TAG
-// ─────────────────────────────────────────────
 cmd({
     pattern: "mediatag",
     react: "📢",
@@ -555,9 +517,6 @@ cmd({
     });
 });
 
-// ─────────────────────────────────────────────
-// TAG ADMINS
-// ─────────────────────────────────────────────
 cmd({
     pattern: "tagadmins",
     alias: ["listadmins", "adminlist"],
@@ -600,9 +559,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// GET GROUP PP
-// ─────────────────────────────────────────────
 cmd({
     pattern: "getgrouppp",
     react: "🖼️",
@@ -621,9 +577,6 @@ cmd({
     }
 });
 
-// ─────────────────────────────────────────────
-// LIST ONLINE
-// ─────────────────────────────────────────────
 cmd({
     pattern: "listonline",
     react: "🟢",
@@ -646,9 +599,6 @@ cmd({
     }, { quoted: anony });
 });
 
-// ─────────────────────────────────────────────
-// CLOSE TIME
-// ─────────────────────────────────────────────
 cmd({
     pattern: "closetime",
     react: "🔒",
@@ -680,9 +630,6 @@ cmd({
     }, timer);
 });
 
-// ─────────────────────────────────────────────
-// OPEN TIME
-// ─────────────────────────────────────────────
 cmd({
     pattern: "opentime",
     react: "🔓",
@@ -713,9 +660,6 @@ cmd({
     }, timer);
 });
 
-// ─────────────────────────────────────────────
-// POLL
-// ─────────────────────────────────────────────
 cmd({
     pattern: "poll",
     react: "📊",
@@ -734,9 +678,6 @@ cmd({
     await conn.sendMessage(from, { poll: { name: poll, values: options } });
 });
 
-// ─────────────────────────────────────────────
-// ANTI STICKER
-// ─────────────────────────────────────────────
 cmd({
     pattern: "antisticker",
     alias: ["nosticker", "stickerfilter"],
@@ -756,7 +697,7 @@ cmd({
     if (!mode) {
         const status = await db.getGroupSetting(botNumber, from, 'antisticker', false);
         const currentAction = await db.getGroupSetting(botNumber, from, 'antistickeraction', 'delete');
-        return reply(`╭──⧼♛ *ɴᴇᴍᴇsɪs ᴍᴅ ᴀɴᴛɪsᴛɪᴄᴋᴇʀ*\n│┃ ♛\n│┃ ♛  *sᴛᴀᴛᴜs* : ${status ? '✅ ᴏɴ' : '❌ ᴏꜰꜰ'}\n│┃ ♛  *ᴀᴄᴛɪᴏɴ* : ${currentAction}\n│┃ ♛\n│┃ ♛  *ᴄᴏᴍᴍᴀɴᴅs:*\n│┃ ♛ ${prefix}ᴀɴᴛɪsᴛɪᴄᴋᴇʀ ᴅᴇʟᴇᴛᴇ ᴏɴ/ᴏꜰꜰ\n│┃ ♛ ${prefix}ᴀɴᴛɪsᴛɪᴄᴋᴇʀ ᴡᴀʀɴ ᴏɴ/ᴏꜰꜰ\n│┃ ♛ ${prefix}ᴀɴᴛɪsᴛɪᴄᴋᴇʀ ᴋɪᴄᴋ ᴏɴ/ᴏꜰꜰ\n╰────────────────≽`);
+        return reply(`╭──⧼♛ *ᴋᴀʏɪᴢᴀ ᴍᴅ ᴀɴᴛɪsᴛɪᴄᴋᴇʀ*\n│┃ ♛\n│┃ ♛  *sᴛᴀᴛᴜs* : ${status ? '✅ ᴏɴ' : '❌ ᴏꜰꜰ'}\n│┃ ♛  *ᴀᴄᴛɪᴏɴ* : ${currentAction}\n│┃ ♛\n│┃ ♛  *ᴄᴏᴍᴍᴀɴᴅs:*\n│┃ ♛ ${prefix}ᴀɴᴛɪsᴛɪᴄᴋᴇʀ ᴅᴇʟᴇᴛᴇ ᴏɴ/ᴏꜰꜰ\n│┃ ♛ ${prefix}ᴀɴᴛɪsᴛɪᴄᴋᴇʀ ᴡᴀʀɴ ᴏɴ/ᴏꜰꜰ\n│┃ ♛ ${prefix}ᴀɴᴛɪsᴛɪᴄᴋᴇʀ ᴋɪᴄᴋ ᴏɴ/ᴏꜰꜰ\n╰────────────────≽\n> ᴋᴀʏɪᴢᴀ ᴍᴅ ʙʀᴏᴜɢʜᴛ ᴛᴏ ʏᴏᴜ ʙʏ ʀɪᴅᴢ ᴄᴏᴅᴇʀ`);
     }
 
     if (['delete', 'warn', 'kick'].includes(mode)) {
@@ -769,9 +710,6 @@ cmd({
     reply('ɪɴᴠᴀʟɪᴅ ᴄᴏᴍᴍᴀɴᴅ! ᴜsᴇ `.ᴀɴᴛɪsᴛɪᴄᴋᴇʀ` ᴛᴏ sᴇᴇ ᴀᴠᴀɪʟᴀʙʟᴇ ᴄᴏᴍᴍᴀɴᴅs.');
 });
 
-// ─────────────────────────────────────────────
-// ANTI TAG
-// ─────────────────────────────────────────────
 cmd({
     pattern: "antitag",
     react: "🛡️",
@@ -796,9 +734,6 @@ cmd({
     reply('ᴜsᴇ: ᴅᴇʟᴇᴛᴇ ᴏɴ/ᴏꜰꜰ, ᴡᴀʀɴ ᴏɴ/ᴏꜰꜰ, ᴋɪᴄᴋ ᴏɴ/ᴏꜰꜰ');
 });
 
-// ─────────────────────────────────────────────
-// ANTI TAG ADMIN
-// ─────────────────────────────────────────────
 cmd({
     pattern: "antitagadmin",
     react: "🛡️",
@@ -826,9 +761,6 @@ cmd({
     reply(`ɪɴᴠᴀʟɪᴅ ᴏᴘᴛɪᴏɴ! ᴜsᴇ: ᴏɴ, ᴏꜰꜰ, ᴅᴇʟᴇᴛᴇ, ᴡᴀʀɴ, ᴋɪᴄᴋ`);
 });
 
-// ─────────────────────────────────────────────
-// ALLOW LINK
-// ─────────────────────────────────────────────
 cmd({
     pattern: "allowlink",
     react: "🔗",
@@ -888,9 +820,6 @@ cmd({
     reply(`❌ ɪɴᴠᴀʟɪᴅ ᴀᴄᴛɪᴏɴ! ᴜsᴇ: ᴀᴅᴅ, ʀᴇᴍᴏᴠᴇ, ʟɪsᴛ, ᴄʟᴇᴀʀ`);
 });
 
-// ─────────────────────────────────────────────
-// USER JID
-// ─────────────────────────────────────────────
 cmd({
     pattern: "userjid",
     alias: ["userid"],
@@ -911,9 +840,6 @@ cmd({
     reply(textt);
 });
 
-// ─────────────────────────────────────────────
-// DISAPPEARING 90 DAYS
-// ─────────────────────────────────────────────
 cmd({
     pattern: "disp90days",
     react: "⏳",
@@ -929,9 +855,6 @@ cmd({
     reply('ᴅɪsᴀᴘᴘᴇᴀʀɪɴɢ ᴍᴇssᴀɢᴇs sᴜᴄᴄᴇssꜰᴜʟʟʏ ᴛᴜʀɴᴇᴅ ᴏɴ ꜰᴏʀ 90 ᴅᴀʏs!');
 });
 
-// ─────────────────────────────────────────────
-// DISAPPEARING OFF
-// ─────────────────────────────────────────────
 cmd({
     pattern: "dispoff",
     react: "⏳",
@@ -947,9 +870,6 @@ cmd({
     reply('ᴅɪsᴀᴘᴘᴇᴀʀɪɴɢ ᴍᴇssᴀɢᴇs sᴜᴄᴄᴇssꜰᴜʟʟʏ ᴛᴜʀɴᴇᴅ ᴏꜰꜰ!');
 });
 
-// ─────────────────────────────────────────────
-// DISAPPEARING 24 HOURS
-// ─────────────────────────────────────────────
 cmd({
     pattern: "disp24hours",
     react: "⏳",
@@ -965,9 +885,6 @@ cmd({
     reply('ᴅɪsᴀᴘᴘᴇᴀʀɪɴɢ ᴍᴇssᴀɢᴇs sᴜᴄᴄᴇssꜰᴜʟʟʏ ᴛᴜʀɴᴇᴅ ᴏɴ ꜰᴏʀ 24ʜʀs!');
 });
 
-// ─────────────────────────────────────────────
-// SEND TO GROUP STATUS
-// ─────────────────────────────────────────────
 cmd({
     pattern: "togstatus",
     alias: ["swgc", "groupstatus", "tosgroup"],
